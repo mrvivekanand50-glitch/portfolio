@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>राजेश रामचंद्र गायकवाड | झुंजार न्यूज</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --navy:#072F75;--navy-dark:#041a45;--navy-mid:#0a3d94;
+  --sky:#2a74d0;--sky-light:#5b9ef4;--accent:#4fc3f7;
+  --white:#fff;--off:#f0f5ff;--card:#fff;
+  --text:#111827;--muted:#374151;--soft:#6b7280;
+  --grad:linear-gradient(135deg,#072F75 0%,#0a3d94 50%,#1a56b0 100%);
+  --r:18px;--rs:10px;
+  --sh:0 4px 24px rgba(7,47,117,.10);
+  --shm:0 8px 40px rgba(7,47,117,.16);
+  --shl:0 20px 64px rgba(7,47,117,.22);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Poppins','Noto Sans Devanagari',sans-serif;background:var(--off);color:var(--text);overflow-x:hidden;}
+
+/* ══ CANVAS BG ══ */
+#bgCanvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.55;}
+
+/* ══ NAV ══ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  height:66px;display:flex;align-items:center;justify-content:space-between;padding:0 5%;
+  background:rgba(4,26,69,.92);backdrop-filter:blur(18px);
+  box-shadow:0 2px 30px rgba(7,47,117,.35);
+  transition:background .3s;
+}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.nav-flame{width:34px;height:34px;}
+.nav-brand{font-family:'Noto Sans Devanagari',sans-serif;font-size:1.08rem;font-weight:800;color:#fff;letter-spacing:.03em;}
+.nav-links{display:flex;gap:24px;list-style:none;}
+.nav-links a{
+  color:rgba(255,255,255,.8);text-decoration:none;font-size:.8rem;font-weight:600;
+  letter-spacing:.06em;transition:color .2s;font-family:'Noto Sans Devanagari',sans-serif;
+  position:relative;padding-bottom:2px;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:0;left:0;width:0;height:2px;
+  background:var(--sky-light);border-radius:2px;transition:width .3s;
+}
+.nav-links a:hover{color:#fff;}
+.nav-links a:hover::after{width:100%;}
+.nav-btns{display:flex;gap:10px;}
+.nb{
+  padding:7px 18px;border-radius:30px;font-size:.75rem;font-weight:700;
+  text-decoration:none;letter-spacing:.05em;transition:all .25s;
+  font-family:'Noto Sans Devanagari',sans-serif;display:flex;align-items:center;gap:6px;
+}
+.nb-web{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);}
+.nb-web:hover{background:rgba(255,255,255,.22);transform:translateY(-2px);}
+.nb-yt{background:#ff0000;color:#fff;border:none;}
+.nb-yt:hover{background:#cc0000;transform:translateY(-2px);box-shadow:0 4px 20px rgba(255,0,0,.4);}
+.ham{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;}
+.ham span{width:24px;height:2px;background:#fff;border-radius:2px;transition:.3s;}
+
+/* ══ HERO ══ */
+#hero{
+  min-height:100vh;position:relative;z-index:1;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:100px 5% 70px;
+  background:linear-gradient(160deg,rgba(4,26,69,.97) 0%,rgba(7,47,117,.93) 60%,rgba(10,61,148,.88) 100%);
+}
+.hero-logo-anim{margin-bottom:28px;opacity:0;animation:fadeUp .8s ease .2s forwards;}
+.hero-logo-anim svg{width:88px;height:88px;}
+.avatar-ring{
+  width:158px;height:158px;border-radius:50%;margin:0 auto 28px;
+  background:linear-gradient(135deg,#1a4a9e,#072F75);
+  border:3px solid rgba(255,255,255,.15);
+  box-shadow:0 0 0 6px rgba(255,255,255,.06),0 0 0 12px rgba(91,158,244,.08),var(--shl);
+  overflow:hidden;opacity:0;animation:fadeUp .9s ease .35s forwards;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.avatar-ring svg{width:158px;height:158px;}
+.hero-name{
+  font-family:'Noto Sans Devanagari',sans-serif;
+  font-size:clamp(2rem,5vw,3.2rem);font-weight:900;color:#fff;line-height:1.15;
+  opacity:0;animation:fadeUp .9s ease .5s forwards;
+  text-shadow:0 4px 30px rgba(0,0,0,.3);letter-spacing:.02em;
+}
+.hero-brand{
+  font-family:'Noto Sans Devanagari',sans-serif;
+  font-size:clamp(.95rem,2.5vw,1.2rem);font-weight:700;color:var(--sky-light);
+  margin-top:6px;opacity:0;animation:fadeUp .9s ease .65s forwards;letter-spacing:.06em;
+}
+.hero-divider{
+  width:60px;height:3px;background:linear-gradient(90deg,transparent,var(--sky-light),transparent);
+  margin:14px auto;border-radius:3px;opacity:0;animation:fadeUp .9s ease .75s forwards;
+}
+.hero-role{
+  display:inline-flex;align-items:center;gap:8px;
+  margin-top:4px;padding:7px 22px;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:30px;
+  font-size:.86rem;font-family:'Noto Sans Devanagari',sans-serif;color:rgba(255,255,255,.9);
+  font-weight:600;letter-spacing:.05em;opacity:0;animation:fadeUp .9s ease .8s forwards;
+}
+.role-dot{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 8px #4ade80;animation:blink 1.5s infinite;}
+.hero-links{
+  margin-top:28px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center;
+  opacity:0;animation:fadeUp .9s ease .95s forwards;
+}
+.hl{
+  display:inline-flex;align-items:center;gap:8px;padding:11px 28px;border-radius:30px;
+  font-family:'Noto Sans Devanagari',sans-serif;font-weight:700;font-size:.86rem;
+  text-decoration:none;letter-spacing:.04em;transition:all .28s;cursor:pointer;
+}
+.hl-primary{background:#fff;color:var(--navy);}
+.hl-primary:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(255,255,255,.25);}
+.hl-web{background:rgba(91,158,244,.18);color:#fff;border:1px solid rgba(91,158,244,.4);}
+.hl-web:hover{background:rgba(91,158,244,.3);transform:translateY(-3px);}
+.hl-yt{background:#ff0000;color:#fff;}
+.hl-yt:hover{background:#cc0000;transform:translateY(-3px);box-shadow:0 8px 24px rgba(255,0,0,.4);}
+.hero-scroll{margin-top:52px;opacity:0;animation:fadeUp .9s ease 1.1s forwards;}
+.scroll-wrap{width:28px;height:46px;border:2px solid rgba(255,255,255,.3);border-radius:14px;margin:0 auto;display:flex;align-items:flex-start;justify-content:center;padding-top:6px;}
+.scroll-dot{width:4px;height:9px;background:rgba(255,255,255,.7);border-radius:4px;animation:sb 1.8s infinite;}
+@keyframes sb{0%,100%{transform:translateY(0);opacity:1}50%{transform:translateY(10px);opacity:.25}}
+
+/* ══ TICKER ══ */
+.news-ticker{
+  position:relative;z-index:1;background:var(--sky);padding:10px 0;overflow:hidden;
+  display:flex;align-items:center;
+}
+.ticker-label{
+  background:var(--navy-dark);color:#fff;padding:0 18px;font-size:.75rem;font-weight:800;
+  letter-spacing:.1em;text-transform:uppercase;height:36px;display:flex;align-items:center;
+  white-space:nowrap;z-index:2;flex-shrink:0;font-family:'Poppins',sans-serif;
+}
+.ticker-track{
+  display:flex;white-space:nowrap;
+  animation:ticker 40s linear infinite;
+}
+.ticker-track:hover{animation-play-state:paused;}
+.ticker-item{
+  color:#fff;font-size:.82rem;font-weight:600;padding:0 40px;
+  font-family:'Noto Sans Devanagari',sans-serif;display:flex;align-items:center;gap:10px;
+}
+.ticker-item::before{content:'●';font-size:.6rem;opacity:.7;}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ══ SECTIONS ══ */
+section{padding:84px 5%;position:relative;z-index:1;}
+.section-inner{max-width:1120px;margin:0 auto;}
+.sec-label{font-size:.7rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--sky);margin-bottom:6px;font-family:'Poppins',sans-serif;}
+.sec-title{font-family:'Noto Sans Devanagari',sans-serif;font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:900;color:var(--navy);margin-bottom:10px;line-height:1.2;}
+.sec-subtitle{font-size:.92rem;color:var(--soft);margin-bottom:40px;font-family:'Noto Sans Devanagari',sans-serif;max-width:560px;}
+
+/* ══ CARDS ══ */
+.card{background:#fff;border-radius:var(--r);padding:32px;box-shadow:var(--sh);transition:transform .38s cubic-bezier(.23,1,.32,1),box-shadow .38s;}
+.card:hover{transform:translateY(-8px);box-shadow:var(--shl);}
+
+/* ══ ABOUT ══ */
+#about{background:var(--off);}
+.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:start;}
+.about-text p{font-size:.96rem;line-height:1.9;color:var(--muted);margin-bottom:14px;font-family:'Noto Sans Devanagari','Poppins',sans-serif;}
+.about-badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;}
+.badge{
+  padding:6px 16px;border-radius:20px;font-size:.74rem;font-weight:700;letter-spacing:.05em;
+  background:var(--off);color:var(--navy);border:1.5px solid rgba(7,47,117,.15);
+  font-family:'Noto Sans Devanagari',sans-serif;transition:all .25s;
+}
+.badge:hover{background:var(--navy);color:#fff;}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.stat-c{
+  background:#fff;border-radius:var(--rs);padding:24px 20px;text-align:center;
+  box-shadow:var(--sh);transition:transform .3s,box-shadow .3s;
+}
+.stat-c:hover{transform:translateY(-5px);box-shadow:var(--shm);}
+.stat-n{font-size:2.4rem;font-weight:900;color:var(--navy);line-height:1;font-family:'Poppins',sans-serif;background:linear-gradient(135deg,var(--navy),var(--sky));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.stat-l{font-size:.78rem;color:var(--soft);margin-top:5px;font-family:'Noto Sans Devanagari',sans-serif;font-weight:600;}
+
+/* ══ LIVE LINKS SECTION ══ */
+#links{background:#fff;}
+.links-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+.link-card{
+  border-radius:var(--r);padding:36px 32px;display:flex;flex-direction:column;gap:16px;
+  text-decoration:none;transition:all .35s;position:relative;overflow:hidden;
+}
+.link-card::before{content:'';position:absolute;inset:0;opacity:0;transition:opacity .3s;}
+.link-card:hover{transform:translateY(-8px);}
+.link-card:hover::before{opacity:1;}
+.lc-web{background:linear-gradient(135deg,var(--navy) 0%,var(--sky) 100%);}
+.lc-yt{background:linear-gradient(135deg,#b91c1c 0%,#ef4444 100%);}
+.link-icon{width:56px;height:56px;border-radius:14px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;}
+.link-icon svg{width:28px;height:28px;fill:#fff;}
+.link-title{font-family:'Noto Sans Devanagari',sans-serif;font-size:1.3rem;font-weight:800;color:#fff;}
+.link-url{font-size:.82rem;color:rgba(255,255,255,.75);font-family:'Poppins',sans-serif;font-weight:500;}
+.link-desc{font-family:'Noto Sans Devanagari',sans-serif;font-size:.88rem;color:rgba(255,255,255,.85);line-height:1.7;}
+.link-arrow{
+  display:inline-flex;align-items:center;gap:6px;margin-top:auto;
+  font-size:.8rem;font-weight:700;color:#fff;letter-spacing:.05em;
+  font-family:'Poppins',sans-serif;
+}
+.link-arrow svg{width:16px;height:16px;fill:#fff;transition:transform .25s;}
+.link-card:hover .link-arrow svg{transform:translateX(4px);}
+
+/* ══ LATEST NEWS GRID ══ */
+#news{background:var(--off);}
+.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.news-card{
+  background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);
+  transition:transform .35s,box-shadow .35s;text-decoration:none;display:flex;flex-direction:column;
+}
+.news-card:hover{transform:translateY(-8px);box-shadow:var(--shl);}
+.news-thumb{
+  height:160px;display:flex;align-items:center;justify-content:center;
+  font-size:3rem;position:relative;overflow:hidden;
+}
+.nc1{background:linear-gradient(135deg,#072F75,#1a56b0);}
+.nc2{background:linear-gradient(135deg,#0f4c81,#2a74d0);}
+.nc3{background:linear-gradient(135deg,#1e3a5f,#0a3d94);}
+.nc4{background:linear-gradient(135deg,#072F75,#2a74d0);}
+.nc5{background:linear-gradient(135deg,#0a3d94,#5b9ef4);}
+.nc6{background:linear-gradient(135deg,#051e4d,#0f4c81);}
+.news-thumb-icon{font-size:2.8rem;opacity:.8;}
+.news-tag{
+  position:absolute;top:12px;left:12px;
+  background:rgba(255,255,255,.18);backdrop-filter:blur(8px);
+  color:#fff;font-size:.65rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+  padding:3px 10px;border-radius:12px;font-family:'Poppins',sans-serif;
+}
+.news-body{padding:20px;flex:1;display:flex;flex-direction:column;gap:8px;}
+.news-meta{font-size:.68rem;color:var(--sky);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-family:'Poppins',sans-serif;}
+.news-headline{font-family:'Noto Sans Devanagari',sans-serif;font-size:.95rem;font-weight:700;color:var(--navy);line-height:1.5;}
+.news-excerpt{font-size:.8rem;color:var(--soft);line-height:1.65;font-family:'Noto Sans Devanagari','Poppins',sans-serif;margin-top:auto;}
+.news-more{text-align:center;margin-top:36px;}
+.btn-more{
+  display:inline-flex;align-items:center;gap:8px;padding:13px 36px;
+  background:var(--navy);color:#fff;border-radius:30px;text-decoration:none;
+  font-weight:700;font-size:.86rem;letter-spacing:.05em;transition:all .28s;
+  font-family:'Noto Sans Devanagari',sans-serif;
+}
+.btn-more:hover{background:var(--sky);transform:translateY(-3px);box-shadow:0 10px 30px rgba(7,47,117,.3);}
+
+/* ══ PERSONAL INFO ══ */
+#personal{background:#fff;}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px;}
+.info-item{
+  background:var(--off);border-radius:var(--rs);padding:20px 22px;
+  display:flex;align-items:center;gap:16px;transition:transform .3s,box-shadow .3s,background .3s;box-shadow:var(--sh);
+}
+.info-item:hover{transform:translateY(-5px);box-shadow:var(--shm);background:#fff;}
+.info-ico{width:44px;height:44px;border-radius:11px;background:var(--grad);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.info-ico svg{width:20px;height:20px;fill:#fff;}
+.i-lbl{font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin-bottom:3px;font-family:'Poppins',sans-serif;}
+.i-val{font-size:.93rem;font-weight:700;color:var(--text);font-family:'Noto Sans Devanagari','Poppins',sans-serif;}
+
+/* ══ CONTACT ══ */
+#contact{background:var(--off);}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px;}
+.cc{
+  background:#fff;border-radius:var(--r);padding:28px 24px;
+  display:flex;flex-direction:column;align-items:flex-start;gap:10px;
+  box-shadow:var(--sh);transition:transform .35s,box-shadow .35s;text-decoration:none;
+}
+.cc:hover{transform:translateY(-8px);box-shadow:var(--shl);}
+.cc-ico{width:50px;height:50px;border-radius:13px;background:var(--grad);display:flex;align-items:center;justify-content:center;}
+.cc-ico svg{width:22px;height:22px;fill:#fff;}
+.cc-type{font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--sky);font-family:'Poppins',sans-serif;}
+.cc-val{font-size:.93rem;font-weight:700;color:var(--text);font-family:'Noto Sans Devanagari','Poppins',sans-serif;}
+
+/* ══ EDUCATION ══ */
+#education{background:#fff;}
+.timeline{position:relative;padding-left:32px;}
+.timeline::before{content:'';position:absolute;left:0;top:10px;bottom:10px;width:2px;background:linear-gradient(to bottom,var(--navy),var(--sky-light));border-radius:2px;}
+.tl-item{position:relative;margin-bottom:26px;}
+.tl-item::before{content:'';position:absolute;left:-40px;top:20px;width:14px;height:14px;border-radius:50%;background:var(--navy);border:3px solid #fff;box-shadow:0 0 0 2px var(--navy);}
+.tl-card{background:var(--off);border-radius:var(--rs);padding:22px 24px;box-shadow:var(--sh);transition:transform .3s,box-shadow .3s,background .3s;}
+.tl-card:hover{transform:translateY(-4px);box-shadow:var(--shm);background:#fff;}
+.tl-year{font-size:.7rem;font-weight:800;color:var(--sky);letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px;font-family:'Poppins',sans-serif;}
+.tl-deg{font-size:1.03rem;font-weight:800;color:var(--navy);font-family:'Noto Sans Devanagari','Poppins',sans-serif;margin-bottom:3px;}
+.tl-inst{font-size:.87rem;color:var(--muted);font-family:'Noto Sans Devanagari','Poppins',sans-serif;}
+
+/* ══ EXPERIENCE ══ */
+#experience{background:var(--off);}
+.exp-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+.exp-card{
+  background:#fff;border-radius:var(--r);padding:28px 26px;
+  box-shadow:var(--sh);transition:transform .35s,box-shadow .35s;
+  border-left:4px solid var(--navy);
+}
+.exp-card:hover{transform:translateY(-7px);box-shadow:var(--shl);border-left-color:var(--sky);}
+.exp-per{font-size:.68rem;font-weight:800;color:var(--sky);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;font-family:'Poppins',sans-serif;}
+.exp-ttl{font-size:1.03rem;font-weight:800;color:var(--navy);font-family:'Noto Sans Devanagari','Poppins',sans-serif;margin-bottom:3px;}
+.exp-org{font-size:.88rem;font-weight:700;color:var(--sky);font-family:'Noto Sans Devanagari','Poppins',sans-serif;margin-bottom:10px;}
+.exp-desc{font-size:.84rem;color:var(--soft);line-height:1.75;font-family:'Noto Sans Devanagari','Poppins',sans-serif;}
+
+/* ══ CURRENT ROLE ══ */
+#current{background:var(--navy);}
+#current .sec-label{color:var(--sky-light);}
+#current .sec-title{color:#fff;}
+.cur-card{
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);
+  border-radius:var(--r);padding:44px 40px;display:flex;gap:36px;align-items:center;
+  backdrop-filter:blur(10px);
+}
+.cur-badge{width:84px;height:84px;border-radius:20px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.cur-badge svg{width:42px;height:42px;fill:#fff;}
+.cur-tag{display:inline-flex;align-items:center;gap:6px;background:var(--sky);color:#fff;font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:4px 14px;border-radius:20px;margin-bottom:12px;font-family:'Poppins',sans-serif;}
+.cur-dot{width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 8px #4ade80;animation:blink 1.5s infinite;}
+.cur-ttl{font-family:'Noto Sans Devanagari',sans-serif;font-size:1.65rem;font-weight:900;color:#fff;margin-bottom:5px;}
+.cur-org{font-family:'Noto Sans Devanagari',sans-serif;font-size:1.1rem;font-weight:700;color:var(--sky-light);margin-bottom:14px;}
+.cur-desc{font-family:'Noto Sans Devanagari','Poppins',sans-serif;font-size:.9rem;color:rgba(255,255,255,.78);line-height:1.85;}
+
+/* ══ SKILLS ══ */
+#skills{background:#fff;}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px;}
+.sk-card{background:var(--off);border-radius:var(--rs);padding:22px 20px;box-shadow:var(--sh);transition:transform .3s,box-shadow .3s;}
+.sk-card:hover{transform:translateY(-6px);box-shadow:var(--shm);background:#fff;}
+.sk-name{font-family:'Noto Sans Devanagari','Poppins',sans-serif;font-size:.9rem;font-weight:800;color:var(--navy);margin-bottom:12px;}
+.sk-bg{height:7px;background:rgba(7,47,117,.1);border-radius:5px;overflow:hidden;}
+.sk-fill{height:100%;background:linear-gradient(90deg,var(--navy),var(--sky-light));border-radius:5px;width:0%;transition:width 1.3s cubic-bezier(.23,1,.32,1);}
+.sk-pct{font-size:.7rem;font-weight:800;color:var(--sky);text-align:right;margin-top:6px;font-family:'Poppins',sans-serif;}
+
+/* ══ AWARDS ══ */
+#awards{background:var(--off);}
+.awards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;}
+.award-card{
+  background:#fff;border-radius:var(--r);padding:28px 24px;box-shadow:var(--sh);
+  display:flex;gap:18px;align-items:flex-start;transition:transform .35s,box-shadow .35s;
+}
+.award-card:hover{transform:translateY(-7px);box-shadow:var(--shl);}
+.award-icon{font-size:2rem;flex-shrink:0;line-height:1;}
+.award-year{font-size:.68rem;font-weight:800;color:var(--sky);letter-spacing:.1em;text-transform:uppercase;font-family:'Poppins',sans-serif;margin-bottom:3px;}
+.award-name{font-family:'Noto Sans Devanagari',sans-serif;font-size:.95rem;font-weight:800;color:var(--navy);margin-bottom:3px;}
+.award-by{font-size:.8rem;color:var(--soft);font-family:'Noto Sans Devanagari','Poppins',sans-serif;}
+
+/* ══ MISSION ══ */
+#mission{background:#fff;}
+.mission-card{
+  background:var(--off);border-radius:var(--r);padding:52px 56px;text-align:center;
+  box-shadow:var(--shl);position:relative;overflow:hidden;
+}
+.mission-card::before{content:'"';position:absolute;top:-30px;left:24px;font-size:16rem;color:rgba(7,47,117,.04);font-family:Georgia,serif;line-height:1;pointer-events:none;}
+.mission-text{font-family:'Noto Sans Devanagari',sans-serif;font-size:clamp(1.05rem,2.2vw,1.3rem);line-height:2.1;color:var(--muted);font-weight:500;position:relative;z-index:1;max-width:820px;margin:0 auto 24px;}
+.mission-author{font-family:'Poppins',sans-serif;font-size:.8rem;font-weight:800;color:var(--sky);letter-spacing:.1em;text-transform:uppercase;}
+
+/* ══ FOOTER ══ */
+footer{background:var(--navy-dark);padding:40px 5%;position:relative;z-index:1;}
+.footer-inner{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center;}
+.footer-brand{font-family:'Noto Sans Devanagari',sans-serif;font-size:1.4rem;font-weight:900;color:#fff;margin-bottom:6px;}
+.footer-tagline{font-size:.8rem;color:rgba(255,255,255,.5);font-family:'Noto Sans Devanagari',sans-serif;}
+.footer-links{display:flex;gap:14px;flex-wrap:wrap;justify-content:flex-end;}
+.fl{
+  padding:9px 22px;border-radius:25px;font-size:.78rem;font-weight:700;
+  text-decoration:none;letter-spacing:.04em;transition:all .25s;
+  font-family:'Noto Sans Devanagari',sans-serif;display:flex;align-items:center;gap:7px;
+}
+.fl-web{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.2);}
+.fl-web:hover{background:rgba(255,255,255,.2);transform:translateY(-2px);}
+.fl-yt{background:#ff0000;color:#fff;}
+.fl-yt:hover{background:#cc0000;transform:translateY(-2px);}
+.footer-copy{border-top:1px solid rgba(255,255,255,.1);margin-top:28px;padding-top:20px;text-align:center;font-size:.75rem;color:rgba(255,255,255,.35);font-family:'Poppins',sans-serif;}
+
+/* ══ ANIMATIONS ══ */
+@keyframes fadeUp{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:translateY(0)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .75s ease,transform .75s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.reveal-delay-1{transition-delay:.1s}.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.3s}.reveal-delay-4{transition-delay:.4s}
+.reveal-delay-5{transition-delay:.5s}
+
+/* ══ RESPONSIVE ══ */
+@media(max-width:900px){
+  .about-grid,.exp-grid,.links-grid,.footer-inner{grid-template-columns:1fr;}
+  .news-grid{grid-template-columns:1fr 1fr;}
+  .footer-links{justify-content:flex-start;}
+  .cur-card{flex-direction:column;text-align:center;}
+}
+@media(max-width:640px){
+  .nav-links,.nav-btns{display:none;}
+  .ham{display:flex;}
+  .news-grid{grid-template-columns:1fr;}
+  .mission-card{padding:36px 24px;}
+  section{padding:60px 5%;}
+}
+</style>
+</head>
+<body>
+
+<!-- ANIMATED BG CANVAS -->
+<canvas id="bgCanvas"></canvas>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#hero" class="nav-logo">
+    <svg class="nav-flame" viewBox="0 0 34 34" fill="none">
+      <path d="M17 3C17 3 22 10 22 16.5C22 19.8 20 21.5 17 21.5C14 21.5 12 19.8 12 16.5C12 10 17 3 17 3Z" fill="url(#nf1)"/>
+      <path d="M17 8C17 8 20.5 13.5 20.5 17.5C20.5 19.5 19 21 17 21C15 21 13.5 19.5 13.5 17.5C13.5 13.5 17 8 17 8Z" fill="url(#nf2)"/>
+      <path d="M17 13C17 13 19 16 19 18C19 19.1 18.1 20 17 20C15.9 20 15 19.1 15 18C15 16 17 13 17 13Z" fill="white" opacity=".9"/>
+      <defs>
+        <linearGradient id="nf1" x1="17" y1="3" x2="17" y2="21.5" gradientUnits="userSpaceOnUse"><stop stop-color="#5b9ef4"/><stop offset="1" stop-color="#2a74d0"/></linearGradient>
+        <linearGradient id="nf2" x1="17" y1="8" x2="17" y2="21" gradientUnits="userSpaceOnUse"><stop stop-color="white" stop-opacity=".95"/><stop offset="1" stop-color="#5b9ef4"/></linearGradient>
+      </defs>
+    </svg>
+    <span class="nav-brand">झुंजार न्यूज</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">परिचय</a></li>
+    <li><a href="#news">बातम्या</a></li>
+    <li><a href="#experience">अनुभव</a></li>
+    <li><a href="#skills">कौशल्य</a></li>
+    <li><a href="#contact">संपर्क</a></li>
+  </ul>
+  <div class="nav-btns">
+    <a href="https://zunjharnews.com/" target="_blank" class="nb nb-web">
+      <svg style="width:13px;height:13px;fill:currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+      वेबसाइट
+    </a>
+    <a href="https://www.youtube.com/@ZunjharNews" target="_blank" class="nb nb-yt">
+      <svg style="width:13px;height:13px;fill:currentColor" viewBox="0 0 24 24"><path d="M10 15l5.19-3L10 9v6m11.56-7.83c.13.47.22 1.1.28 1.9.07.8.1 1.49.1 2.09L22 12c0 2.19-.16 3.8-.44 4.83-.25.9-.83 1.48-1.73 1.73-.47.13-1.33.22-2.65.28-1.3.07-2.49.1-3.59.1L12 19c-4.19 0-6.8-.16-7.83-.44-.9-.25-1.48-.83-1.73-1.73-.13-.47-.22-1.1-.28-1.9-.07-.8-.1-1.49-.1-2.09L2 12c0-2.19.16-3.8.44-4.83.25-.9.83-1.48 1.73-1.73.47-.13 1.33-.22 2.65-.28 1.3-.07 2.49-.1 3.59-.1L12 5c4.19 0 6.8.16 7.83.44.9.25 1.48.83 1.73 1.73z"/></svg>
+      YouTube
+    </a>
+  </div>
+  <div class="ham" onclick="toggleMobile()"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-logo-anim">
+    <svg viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:88px;height:88px;">
+      <circle cx="45" cy="45" r="45" fill="rgba(255,255,255,.07)"/>
+      <path d="M45 12C45 12 54 25 54 37C54 42.8 50.5 45.5 45 45.5C39.5 45.5 36 42.8 36 37C36 25 45 12 45 12Z" fill="url(#hf1)" style="animation:flamePulse 2.5s ease-in-out infinite 1.2s;transform-origin:45px 45px;"/>
+      <path d="M45 19C45 19 52 30 52 38C52 41.5 49.2 44 45 44C40.8 44 38 41.5 38 38C38 30 45 19 45 19Z" fill="url(#hf2)"/>
+      <path d="M45 27C45 27 50 34 50 39C50 41.2 47.8 43 45 43C42.2 43 40 41.2 40 39C40 34 45 27 45 27Z" fill="white" opacity=".92"/>
+      <path d="M29 63 Q45 56 61 63" stroke="rgba(255,255,255,.5)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M23 72 Q45 63 67 72" stroke="rgba(255,255,255,.28)" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <defs>
+        <linearGradient id="hf1" x1="45" y1="12" x2="45" y2="45.5" gradientUnits="userSpaceOnUse"><stop stop-color="#5b9ef4"/><stop offset="1" stop-color="white" stop-opacity=".5"/></linearGradient>
+        <linearGradient id="hf2" x1="45" y1="19" x2="45" y2="44" gradientUnits="userSpaceOnUse"><stop stop-color="white" stop-opacity=".95"/><stop offset="1" stop-color="#5b9ef4"/></linearGradient>
+      </defs>
+    </svg>
+  </div>
+
+  <div class="avatar-ring">
+    <svg viewBox="0 0 158 158" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="79" cy="79" r="79" fill="url(#avBg)"/>
+      <path d="M28 158 L28 118C28 108 38 102 48 99 L79 110 L110 99C120 102 130 108 130 118 L130 158 Z" fill="url(#shirtG)"/>
+      <path d="M65 99 L79 113 L93 99 L87 93 L79 101 L71 93 Z" fill="url(#tieG)"/>
+      <path d="M65 99 L71 93 L68 82 L56 91 Z" fill="#ddeeff"/>
+      <path d="M93 99 L87 93 L90 82 L102 91 Z" fill="#ddeeff"/>
+      <rect x="68" y="77" width="22" height="20" rx="11" fill="#c8956b"/>
+      <ellipse cx="79" cy="62" rx="28" ry="30" fill="#c8956b"/>
+      <path d="M51 56 C51 37 60 29 79 29 C98 29 107 37 107 56 C107 49 103 37 79 37 C55 37 51 49 51 56 Z" fill="#1a0a00"/>
+      <path d="M51 56 C51 49 53 40 59 36 C59 43 57 52 57 58 Z" fill="#1a0a00"/>
+      <path d="M107 56 C107 49 105 40 99 36 C99 43 101 52 101 58 Z" fill="#1a0a00"/>
+      <ellipse cx="51" cy="64" rx="5.5" ry="7.5" fill="#c8956b"/>
+      <ellipse cx="107" cy="64" rx="5.5" ry="7.5" fill="#c8956b"/>
+      <ellipse cx="51" cy="64" rx="3.2" ry="5.2" fill="#b07d55"/>
+      <ellipse cx="107" cy="64" rx="3.2" ry="5.2" fill="#b07d55"/>
+      <path d="M62 52 Q70 49 79 51" stroke="#1a0a00" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+      <path d="M96 52 Q88 49 79 51" stroke="#1a0a00" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+      <ellipse cx="67" cy="59" rx="6.5" ry="5.8" fill="white"/>
+      <ellipse cx="91" cy="59" rx="6.5" ry="5.8" fill="white"/>
+      <ellipse cx="67" cy="59" rx="4.2" ry="4.2" fill="#1a0a00"/>
+      <ellipse cx="91" cy="59" rx="4.2" ry="4.2" fill="#1a0a00"/>
+      <ellipse cx="68.5" cy="57.5" rx="1.6" ry="1.6" fill="white"/>
+      <ellipse cx="92.5" cy="57.5" rx="1.6" ry="1.6" fill="white"/>
+      <path d="M75 67 Q73 73 70 75 Q75 77 79 76 Q83 77 88 75 Q85 73 83 67" fill="none" stroke="#9e6a3e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M70 79 Q79 83 88 79" stroke="#8a4a25" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+      <path d="M70 76 Q74 78.5 79 76 Q84 78.5 88 76" stroke="#1a0a00" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+      <circle cx="79" cy="115" r="2.2" fill="rgba(255,255,255,.3)"/>
+      <circle cx="79" cy="126" r="2.2" fill="rgba(255,255,255,.3)"/>
+      <rect x="93" y="107" width="24" height="18" rx="4" fill="white" opacity=".92"/>
+      <rect x="95" y="109" width="20" height="5" rx="1.5" fill="url(#badgeG)"/>
+      <rect x="95" y="116" width="11" height="2.2" rx="1" fill="#ccc"/>
+      <rect x="95" y="120" width="16" height="2.2" rx="1" fill="#ccc"/>
+      <defs>
+        <linearGradient id="avBg" x1="0" y1="0" x2="158" y2="158" gradientUnits="userSpaceOnUse"><stop stop-color="#0a3d94"/><stop offset="1" stop-color="#072F75"/></linearGradient>
+        <linearGradient id="shirtG" x1="79" y1="95" x2="79" y2="158" gradientUnits="userSpaceOnUse"><stop stop-color="#1a3a6e"/><stop offset="1" stop-color="#072F75"/></linearGradient>
+        <linearGradient id="tieG" x1="79" y1="93" x2="79" y2="113" gradientUnits="userSpaceOnUse"><stop stop-color="#072F75"/><stop offset="1" stop-color="#051e4d"/></linearGradient>
+        <linearGradient id="badgeG" x1="95" y1="109" x2="115" y2="114" gradientUnits="userSpaceOnUse"><stop stop-color="#072F75"/><stop offset="1" stop-color="#2a74d0"/></linearGradient>
+      </defs>
+    </svg>
+  </div>
+
+  <h1 class="hero-name">राजेश रामचंद्र गायकवाड</h1>
+  <div class="hero-brand">झुंजार न्यूज</div>
+  <div class="hero-divider"></div>
+  <div class="hero-role"><span class="role-dot"></span>संपादक | पत्रकार | डिजिटल जर्नालिस्ट</div>
+
+  <div class="hero-links">
+    <a href="#about" class="hl hl-primary">अधिक जाणून घ्या</a>
+    <a href="https://zunjharnews.com/" target="_blank" class="hl hl-web">
+      <svg style="width:15px;height:15px;fill:currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+      zunjharnews.com
+    </a>
+    <a href="https://www.youtube.com/@ZunjharNews" target="_blank" class="hl hl-yt">
+      <svg style="width:15px;height:15px;fill:currentColor" viewBox="0 0 24 24"><path d="M10 15l5.19-3L10 9v6m11.56-7.83c.13.47.22 1.1.28 1.9.07.8.1 1.49.1 2.09L22 12c0 2.19-.16 3.8-.44 4.83-.25.9-.83 1.48-1.73 1.73-.47.13-1.33.22-2.65.28-1.3.07-2.49.1-3.59.1L12 19c-4.19 0-6.8-.16-7.83-.44-.9-.25-1.48-.83-1.73-1.73-.13-.47-.22-1.1-.28-1.9-.07-.8-.1-1.49-.1-2.09L2 12c0-2.19.16-3.8.44-4.83.25-.9.83-1.48 1.73-1.73.47-.13 1.33-.22-2.65.28-1.3.07-2.49.1-3.59.1L12 5c4.19 0 6.8.16 7.83.44.9.25 1.48.83 1.73 1.73z"/></svg>
+      YouTube चॅनेल
+    </a>
+  </div>
+
+  <div class="hero-scroll"><div class="scroll-wrap"><div class="scroll-dot"></div></div></div>
+</section>
+
+<!-- NEWS TICKER -->
+<div class="news-ticker">
+  <div class="ticker-label">ताज्या बातम्या</div>
+  <div style="overflow:hidden;flex:1;">
+    <div class="ticker-track">
+      <span class="ticker-item">शेतकरी आंदोलन: महाराष्ट्रातील ताजी स्थिती</span>
+      <span class="ticker-item">पुणे जिल्हा परिषदेचा नवा निर्णय</span>
+      <span class="ticker-item">ग्रामीण विकासासाठी सरकारची नवी योजना</span>
+      <span class="ticker-item">मराठा आरक्षण: सर्वोच्च न्यायालयाचा नवा निकाल</span>
+      <span class="ticker-item">महाराष्ट्र विधानसभा अधिवेशन: महत्त्वाचे निर्णय</span>
+      <span class="ticker-item">झुंजार न्यूजचा विशेष अहवाल: पाणीटंचाई संकट</span>
+      <span class="ticker-item">शेतकरी आंदोलन: महाराष्ट्रातील ताजी स्थिती</span>
+      <span class="ticker-item">पुणे जिल्हा परिषदेचा नवा निर्णय</span>
+      <span class="ticker-item">ग्रामीण विकासासाठी सरकारची नवी योजना</span>
+      <span class="ticker-item">मराठा आरक्षण: सर्वोच्च न्यायालयाचा नवा निकाल</span>
+      <span class="ticker-item">महाराष्ट्र विधानसभा अधिवेशन: महत्त्वाचे निर्णय</span>
+      <span class="ticker-item">झुंजार न्यूजचा विशेष अहवाल: पाणीटंचाई संकट</span>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="sec-label reveal">परिचय</div>
+    <h2 class="sec-title reveal reveal-delay-1">माझ्याबद्दल</h2>
+    <p class="sec-subtitle reveal reveal-delay-2">मराठी पत्रकारितेत एक विश्वासार्ह आवाज</p>
+    <div class="about-grid">
+      <div class="card reveal reveal-delay-2">
+        <p>राजेश रामचंद्र गायकवाड हे महाराष्ट्रातील एक अनुभवी आणि प्रतिष्ठित पत्रकार असून सध्या <strong>झुंजार न्यूजचे</strong> संपादक म्हणून कार्यरत आहेत. गेल्या १२+ वर्षांपासून ते मराठी पत्रकारितेत सक्रियपणे योगदान देत आहेत.</p>
+        <p>ग्रामीण महाराष्ट्राच्या प्रश्नांवर, शेतकरी समस्यांवर आणि सामाजिक न्यायावर त्यांनी अनेक महत्त्वपूर्ण बातम्या व लेख लिहिले आहेत. <strong>सत्य, निर्भयता आणि जनसेवा</strong> हे त्यांचे पत्रकारितेचे मूलतत्त्व आहे.</p>
+        <p>ते डिजिटल मीडिया, प्रिंट पत्रकारिता आणि व्हिडिओ जर्नालिझममध्ये समान प्रावीण्य असलेले बहुआयामी पत्रकार आहेत. त्यांचे YouTube चॅनेल झुंजार न्यूज लाखो मराठी दर्शकांचे आवडते माध्यम आहे.</p>
+        <div class="about-badges">
+          <span class="badge">संपादक</span><span class="badge">इन्व्हेस्टिगेटिव्ह रिपोर्टर</span>
+          <span class="badge">डिजिटल पत्रकार</span><span class="badge">YouTube Creator</span>
+          <span class="badge">ग्रामीण पत्रकारिता</span><span class="badge">राजकीय विश्लेषक</span>
+        </div>
+      </div>
+      <div class="stats-grid reveal reveal-delay-3">
+        <div class="stat-c"><div class="stat-n">12+</div><div class="stat-l">वर्षांचा अनुभव</div></div>
+        <div class="stat-c"><div class="stat-n">5K+</div><div class="stat-l">प्रकाशित बातम्या</div></div>
+        <div class="stat-c"><div class="stat-n">8</div><div class="stat-l">पुरस्कार</div></div>
+        <div class="stat-c"><div class="stat-n">1M+</div><div class="stat-l">YouTube Views</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIVE LINKS -->
+<section id="links">
+  <div class="section-inner">
+    <div class="sec-label reveal">थेट भेट द्या</div>
+    <h2 class="sec-title reveal reveal-delay-1">आमच्याशी जोडले व्हा</h2>
+    <p class="sec-subtitle reveal reveal-delay-2">झुंजार न्यूजच्या सर्व प्लॅटफॉर्मवर आमच्यासोबत राहा</p>
+    <div class="links-grid">
+      <a href="https://zunjharnews.com/" target="_blank" class="link-card lc-web reveal reveal-delay-2">
+        <div class="link-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+        </div>
+        <div class="link-title">झुंजार न्यूज वेबसाइट</div>
+        <div class="link-url">zunjharnews.com</div>
+        <div class="link-desc">मराठीतील ताज्या बातम्या, विशेष रिपोर्ट, राजकारण, शेतकरी, सामाजिक विषय आणि बरेच काही — सर्व एकाच ठिकाणी.</div>
+        <div class="link-arrow">
+          वेबसाइट उघडा
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+      </a>
+      <a href="https://www.youtube.com/@ZunjharNews" target="_blank" class="link-card lc-yt reveal reveal-delay-3">
+        <div class="link-icon">
+          <svg viewBox="0 0 24 24"><path d="M10 15l5.19-3L10 9v6m11.56-7.83c.13.47.22 1.1.28 1.9.07.8.1 1.49.1 2.09L22 12c0 2.19-.16 3.8-.44 4.83-.25.9-.83 1.48-1.73 1.73-.47.13-1.33.22-2.65.28-1.3.07-2.49.1-3.59.1L12 19c-4.19 0-6.8-.16-7.83-.44-.9-.25-1.48-.83-1.73-1.73-.13-.47-.22-1.1-.28-1.9-.07-.8-.1-1.49-.1-2.09L2 12c0-2.19.16-3.8.44-4.83.25-.9.83-1.48 1.73-1.73.47-.13 1.33-.22 2.65-.28 1.3-.07 2.49-.1 3.59-.1L12 5c4.19 0 6.8.16 7.83.44.9.25 1.48.83 1.73 1.73z"/></svg>
+        </div>
+        <div class="link-title">YouTube चॅनेल</div>
+        <div class="link-url">youtube.com/@ZunjharNews</div>
+        <div class="link-desc">व्हिडिओ बातम्या, विशेष मुलाखती, लाइव्ह कव्हरेज आणि राजकीय विश्लेषण — सब्स्क्राइब करा आणि अपडेट राहा.</div>
+        <div class="link-arrow">
+          चॅनेल सब्स्क्राइब करा
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- LATEST NEWS -->
+<section id="news">
+  <div class="section-inner">
+    <div class="sec-label reveal">झुंजार न्यूज</div>
+    <h2 class="sec-title reveal reveal-delay-1">ताज्या बातम्या</h2>
+    <p class="sec-subtitle reveal reveal-delay-2">महाराष्ट्रातील महत्त्वाच्या घडामोडी</p>
+    <div class="news-grid">
+      <a href="https://zunjharnews.com/" target="_blank" class="news-card reveal reveal-delay-1">
+        <div class="news-thumb nc1"><span class="news-thumb-icon">🌾</span><span class="news-tag">शेतकरी</span></div>
+        <div class="news-body">
+          <div class="news-meta">राजकारण • २ तासांपूर्वी</div>
+          <div class="news-headline">शेतकरी आंदोलन: महाराष्ट्र सरकारसोबत बैठक निर्णायक टप्प्यावर</div>
+          <div class="news-excerpt">पुणे जिल्ह्यातील शेतकऱ्यांनी आपल्या मागण्यांसाठी आंदोलन तीव्र केले असून सरकार आज संध्याकाळी बैठक घेणार आहे...</div>
+        </div>
+      </a>
+      <a href="https://zunjharnews.com/" target="_blank" class="news-card reveal reveal-delay-2">
+        <div class="news-thumb nc2"><span class="news-thumb-icon">🏛️</span><span class="news-tag">राजकारण</span></div>
+        <div class="news-body">
+          <div class="news-meta">राजकारण • ५ तासांपूर्वी</div>
+          <div class="news-headline">महाराष्ट्र विधानसभा: विरोधकांनी केला मोठा आरोप</div>
+          <div class="news-excerpt">विधानसभेत आज विरोधी पक्षाने सत्ताधारी महायुतीवर गंभीर आरोप केले. अनेक महत्त्वाच्या विधेयकांवर चर्चा झाली...</div>
+        </div>
+      </a>
+      <a href="https://zunjharnews.com/" target="_blank" class="news-card reveal reveal-delay-3">
+        <div class="news-thumb nc3"><span class="news-thumb-icon">⚖️</span><span class="news-tag">आरक्षण</span></div>
+        <div class="news-body">
+          <div class="news-meta">सामाजिक • ८ तासांपूर्वी</div>
+          <div class="news-headline">मराठा आरक्षण: सर्वोच्च न्यायालयात पुढची सुनावणी</div>
+          <div class="news-excerpt">मराठा आरक्षण प्रकरणाची सुनावणी सर्वोच्च न्यायालयात पुढील आठवड्यात होणार असून सर्वांच्या नजरा न्यायालयावर खिळल्या आहेत...</div>
+        </div>
+      </a>
+      <a href="https://zunjharnews.com/" target="_blank" class="news-card reveal reveal-delay-1">
+        <div class="news-thumb nc4"><span class="news-thumb-icon">💧</span><span class="news-tag">पाणी</span></div>
+        <div class="news-body">
+          <div class="news-meta">विकास • १ दिवसापूर्वी</div>
+          <div class="news-headline">मराठवाड्यात पाणीटंचाई: झुंजार न्यूजचा विशेष अहवाल</div>
+          <div class="news-excerpt">मराठवाड्यातील दुष्काळग्रस्त गावांमध्ये पाण्यासाठी महिलांना किलोमीटरभर चालावे लागत आहे. आमच्या टीमने केलेला जमिनीवरील आढावा...</div>
+        </div>
+      </a>
+      <a href="https://zunjharnews.com/" target="_blank" class="news-card reveal reveal-delay-2">
+        <div class="news-thumb nc5"><span class="news-thumb-icon">🏙️</span><span class="news-tag">पुणे</span></div>
+        <div class="news-body">
+          <div class="news-meta">स्थानिक • १ दिवसापूर्वी</div>
+          <div class="news-headline">पुणे महापालिका: नवीन वर्षासाठी मोठा अर्थसंकल्प जाहीर</div>
+          <div class="news-excerpt">पुणे महापालिकेने आगामी वर्षासाठी ऐतिहासिक अर्थसंकल्प सादर केला असून पायाभूत सुविधांवर भर देण्यात आला आहे...</div>
+        </div>
+      </a>
+      <a href="https://www.youtube.com/@ZunjharNews" target="_blank" class="news-card reveal reveal-delay-3">
+        <div class="news-thumb nc6"><span class="news-thumb-icon">▶️</span><span class="news-tag">व्हिडिओ</span></div>
+        <div class="news-body">
+          <div class="news-meta">YouTube • नवीनतम</div>
+          <div class="news-headline">झुंजार न्यूज YouTube: विशेष मुलाखत — जिल्हाधिकाऱ्यांशी थेट संवाद</div>
+          <div class="news-excerpt">झुंजार न्यूजच्या YouTube चॅनेलवर पहा जिल्हाधिकाऱ्यांशी झालेली विशेष मुलाखत. Subscribe करा आणि Bell Icon दाबा...</div>
+        </div>
+      </a>
+    </div>
+    <div class="news-more">
+      <a href="https://zunjharnews.com/" target="_blank" class="btn-more">
+        सर्व बातम्या पाहा
+        <svg style="width:16px;height:16px;fill:currentColor" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- PERSONAL INFO -->
+<section id="personal">
+  <div class="section-inner">
+    <div class="sec-label reveal">वैयक्तिक</div>
+    <h2 class="sec-title reveal reveal-delay-1">वैयक्तिक माहिती</h2>
+    <div class="info-grid">
+      <div class="info-item reveal reveal-delay-1"><div class="info-ico"><svg viewBox="0 0 24 24"><path d="M12 12C14.7 12 17 9.7 17 7S14.7 2 12 2 7 4.3 7 7s2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v2h20v-2c0-3.3-6.7-5-10-5z"/></svg></div><div><div class="i-lbl">पूर्ण नाव</div><div class="i-val">राजेश रामचंद्र गायकवाड</div></div></div>
+      <div class="info-item reveal reveal-delay-2"><div class="info-ico"><svg viewBox="0 0 24 24"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5c-1.4 0-2.5-1.1-2.5-2.5S10.6 6.5 12 6.5s2.5 1.1 2.5 2.5S13.4 11.5 12 11.5z"/></svg></div><div><div class="i-lbl">स्थान</div><div class="i-val">पुणे, महाराष्ट्र</div></div></div>
+      <div class="info-item reveal reveal-delay-3"><div class="info-ico"><svg viewBox="0 0 24 24"><path d="M9 11H7V9h2v2zm4 0h-2V9h2v2zm4 0h-2V9h2v2zm2-7h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11z"/></svg></div><div><div class="i-lbl">जन्मतारीख</div><div class="i-val">१५ ऑगस्ट, १९८५</div></div></div>
+      <div class="info-item reveal reveal-delay-4"><div class="info-ico"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></div><div><div class="i-lbl">ईमेल</div><div class="i-val">rajesh@zhunjarnews.com</div></div></div>
+      <div class="info-item reveal reveal-delay-5"><div class="info-ico"><svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg></div><div><div class="i-lbl">फोन</div><div class="i-val">+91 98765 43210</div></div></div>
+      <div class="info-item reveal reveal-delay-1"><div class="info-ico"><svg viewBox="0 0 24 24"><path d="M11.5 2C6.81 2 3 5.81 3 10.5S6.81 19 11.5 19h.5v3c4.86-2.34 8-7 8-11.5C20 5.81 16.19 2 11.5 2zm1 14.5h-2v-2h2v2zm0-4h-2c0-3.25 3-3 3-5 0-1.1-.9-2-2-2s-2 .9-2 2h-2c0-2.21 1.79-4 4-4s4 1.79 4 4c0 2.5-3 2.75-3 5z"/></svg></div><div><div class="i-lbl">भाषा</div><div class="i-val">मराठी, हिंदी, इंग्रजी</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="sec-label reveal">संपर्क</div>
+    <h2 class="sec-title reveal reveal-delay-1">संपर्क करा</h2>
+    <div class="contact-grid">
+      <a href="tel:+919876543210" class="cc reveal reveal-delay-1"><div class="cc-ico"><svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg></div><div class="cc-type">फोन</div><div class="cc-val">+91 98765 43210</div></a>
+      <a href="mailto:rajesh@zhunjarnews.com" class="cc reveal reveal-delay-2"><div class="cc-ico"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></div><div class="cc-type">ईमेल</div><div class="cc-val">rajesh@zhunjarnews.com</div></a>
+      <a href="https://zunjharnews.com/" target="_blank" class="cc reveal reveal-delay-3"><div class="cc-ico"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg></div><div class="cc-type">वेबसाइट</div><div class="cc-val">zunjharnews.com</div></a>
+      <a href="https://www.youtube.com/@ZunjharNews" target="_blank" class="cc reveal reveal-delay-4"><div class="cc-ico" style="background:linear-gradient(135deg,#b91c1c,#ef4444);"><svg viewBox="0 0 24 24"><path d="M10 15l5.19-3L10 9v6m11.56-7.83c.13.47.22 1.1.28 1.9.07.8.1 1.49.1 2.09L22 12c0 2.19-.16 3.8-.44 4.83-.25.9-.83 1.48-1.73 1.73-.47.13-1.33.22-2.65.28-1.3.07-2.49.1-3.59.1L12 19c-4.19 0-6.8-.16-7.83-.44-.9-.25-1.48-.83-1.73-1.73-.13-.47-.22-1.1-.28-1.9-.07-.8-.1-1.49-.1-2.09L2 12c0-2.19.16-3.8.44-4.83.25-.9.83-1.48 1.73-1.73.47-.13 1.33-.22 2.65-.28 1.3-.07 2.49-.1 3.59-.1L12 5c4.19 0 6.8.16 7.83.44.9.25 1.48.83 1.73 1.73z"/></svg></div><div class="cc-type">YouTube</div><div class="cc-val">@ZunjharNews</div></a>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-inner">
+    <div class="sec-label reveal">शिक्षण</div>
+    <h2 class="sec-title reveal reveal-delay-1">शैक्षणिक पार्श्वभूमी</h2>
+    <div class="timeline">
+      <div class="tl-item reveal reveal-delay-1"><div class="tl-card"><div class="tl-year">२०१०</div><div class="tl-deg">पदव्युत्तर पत्रकारिता (M.J.)</div><div class="tl-inst">सावित्रीबाई फुले पुणे विद्यापीठ, पुणे</div></div></div>
+      <div class="tl-item reveal reveal-delay-2"><div class="tl-card"><div class="tl-year">२००७</div><div class="tl-deg">बी.ए. (मराठी साहित्य)</div><div class="tl-inst">सावित्रीबाई फुले पुणे विद्यापीठ</div></div></div>
+      <div class="tl-item reveal reveal-delay-3"><div class="tl-card"><div class="tl-year">२०१२</div><div class="tl-deg">डिजिटल मीडिया प्रमाणपत्र</div><div class="tl-inst">माखनलाल चतुर्वेदी राष्ट्रीय पत्रकारिता विद्यापीठ, भोपाळ</div></div></div>
+      <div class="tl-item reveal reveal-delay-4"><div class="tl-card"><div class="tl-year">२०१५</div><div class="tl-deg">इन्व्हेस्टिगेटिव्ह जर्नालिझम कोर्स</div><div class="tl-inst">प्रेस इन्स्टिट्यूट ऑफ इंडिया, चेन्नई</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-inner">
+    <div class="sec-label reveal">करिअर</div>
+    <h2 class="sec-title reveal reveal-delay-1">कामाचा अनुभव</h2>
+    <div class="exp-grid">
+      <div class="exp-card reveal reveal-delay-1"><div class="exp-per">२०१९ – आतापर्यंत</div><div class="exp-ttl">संपादक (Editor-in-Chief)</div><div class="exp-org">झुंजार न्यूज, पुणे</div><div class="exp-desc">डिजिटल न्यूज पोर्टलचे संपूर्ण संपादकीय कार्य, YouTube चॅनेल व्यवस्थापन, टीम लीडरशिप, विशेष रिपोर्टिंग आणि धोरण निर्मिती.</div></div>
+      <div class="exp-card reveal reveal-delay-2"><div class="exp-per">२०१५ – २०१९</div><div class="exp-ttl">वरिष्ठ पत्रकार</div><div class="exp-org">महाराष्ट्र टाइम्स, पुणे</div><div class="exp-desc">ग्रामीण महाराष्ट्र, शेतकरी प्रश्न, राजकारण आणि सामाजिक विषयांवर सखोल वार्तांकन. राज्यस्तरीय बातम्या कव्हरेज.</div></div>
+      <div class="exp-card reveal reveal-delay-3"><div class="exp-per">२०१२ – २०१५</div><div class="exp-ttl">बातमीदार</div><div class="exp-org">लोकसत्ता, पुणे</div><div class="exp-desc">स्थानिक राजकारण, नगर परिषद, जिल्हा परिषद आणि सामाजिक विषयांवर नियमित बातमीदारी. पुरस्कारप्राप्त लेखन.</div></div>
+      <div class="exp-card reveal reveal-delay-4"><div class="exp-per">२०१० – २०१२</div><div class="exp-ttl">उपसंपादक</div><div class="exp-org">सकाळ न्यूज नेटवर्क</div><div class="exp-desc">बातम्यांचे संपादन, हेडलाइन लेखन, पानसज्जा आणि कॉपी एडिटिंगमध्ये विशेष प्रावीण्य.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CURRENT ROLE -->
+<section id="current">
+  <div class="section-inner">
+    <div class="sec-label reveal">सध्याचे पद</div>
+    <h2 class="sec-title reveal reveal-delay-1">वर्तमान भूमिका</h2>
+    <div class="cur-card reveal reveal-delay-2">
+      <div class="cur-badge"><svg viewBox="0 0 42 42" fill="none"><path d="M8 32L13 27L30 10L34 14L17 32L8 34L8 32Z" fill="white" opacity=".92"/><path d="M30 10L32 8C33.1 6.9 34.9 6.9 36 8S37.1 10.9 36 12L34 14L30 10Z" fill="white"/><path d="M8 34L9.5 29L13 32.5Z" fill="rgba(255,255,255,.5)"/></svg></div>
+      <div>
+        <div class="cur-tag"><span class="cur-dot"></span>सध्या कार्यरत</div>
+        <div class="cur-ttl">संपादक (Editor-in-Chief)</div>
+        <div class="cur-org">झुंजार न्यूज — पुणे, महाराष्ट्र</div>
+        <div class="cur-desc">झुंजार न्यूजचे संस्थापक संपादक म्हणून राजेश गायकवाड हे मराठी डिजिटल पत्रकारितेत नवे मानदंड प्रस्थापित करत आहेत. वेबसाइट <strong style="color:#5b9ef4">zunjharnews.com</strong> आणि YouTube चॅनेल <strong style="color:#5b9ef4">@ZunjharNews</strong> च्या माध्यमातून ते लाखो मराठी वाचकांपर्यंत पोहोचत आहेत.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <div class="sec-label reveal">कौशल्य</div>
+    <h2 class="sec-title reveal reveal-delay-1">व्यावसायिक कौशल्ये</h2>
+    <div class="skills-grid">
+      <div class="sk-card reveal reveal-delay-1" data-skill="95"><div class="sk-name">मराठी भाषा प्रावीण्य</div><div class="sk-bg"><div class="sk-fill"></div></div><div class="sk-pct">९५%</div></div>
+      <div class="sk-card reveal reveal-delay-2" data-skill="92"><div class="sk-name">संपादकीय लेखन</div><div class="sk-bg"><div class="sk-fill"></div></div><div class="sk-pct">९२%</div></div>
+      <div class="sk-card reveal reveal-delay-3" data-skill="88"><div class="sk-name">इन्व्हेस्टिगेटिव्ह रिपोर्टिंग</div><div class="sk-bg"><div class="sk-fill"></div></div><div class="sk-pct">८८%</div></div>
+      <div class="sk-card reveal reveal-delay-4" data-skill="90"><div class="sk-name">टीम लीडरशिप</div><div class="sk-bg"><div class="sk-fill"></div></div><div class="sk-pct">९०%</div></div>
+      <div class="sk-card reveal reveal-delay-1" data-skill="85"><div class="sk-name">व्हिडिओ जर्नालिझम</div><div class="sk-bg"><div class="sk-fill"></div></div><div class="sk-pct">८५%</div></div>
+      <div class="sk-card reveal reveal-delay-2" data-skill="82"><div class="sk-name">डिजिटल मीडिया</div><div class="sk-bg"><div class="sk-fill"></div></div><div class="sk-pct">८२%</div></div>
+      <div class="sk-card reveal reveal-delay-3" data-skill="80"><div class="sk-name">राजकीय विश्लेषण</div><div class="sk-bg"><div class="sk-fill"></div></div><div class="sk-pct">८०%</div></div>
+      <div class="sk-card reveal reveal-delay-4" data-skill="78"><div class="sk-name">सोशल मीडिया</div><div class="sk-bg"><div class="sk-fill"></div></div><div class="sk-pct">७८%</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- AWARDS -->
+<section id="awards">
+  <div class="section-inner">
+    <div class="sec-label reveal">सन्मान</div>
+    <h2 class="sec-title reveal reveal-delay-1">पुरस्कार आणि सन्मान</h2>
+    <div class="awards-grid">
+      <div class="award-card reveal reveal-delay-1"><div class="award-icon">🏆</div><div><div class="award-year">२०२३</div><div class="award-name">उत्कृष्ट संपादक पुरस्कार</div><div class="award-by">महाराष्ट्र पत्रकार संघ</div></div></div>
+      <div class="award-card reveal reveal-delay-2"><div class="award-icon">🥇</div><div><div class="award-year">२०२१</div><div class="award-name">सर्वोत्कृष्ट डिजिटल मीडिया</div><div class="award-by">मराठी मीडिया अवॉर्ड्स</div></div></div>
+      <div class="award-card reveal reveal-delay-3"><div class="award-icon">📰</div><div><div class="award-year">२०१९</div><div class="award-name">इन्व्हेस्टिगेटिव्ह जर्नालिझम</div><div class="award-by">प्रेस काउन्सिल ऑफ इंडिया</div></div></div>
+      <div class="award-card reveal reveal-delay-4"><div class="award-icon">🌟</div><div><div class="award-year">२०१७</div><div class="award-name">ग्रामीण पत्रकारिता पुरस्कार</div><div class="award-by">महाराष्ट्र शासन</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION -->
+<section id="mission">
+  <div class="section-inner">
+    <div class="sec-label reveal">ध्येय</div>
+    <h2 class="sec-title reveal reveal-delay-1">माझे ध्येय</h2>
+    <div class="mission-card reveal reveal-delay-2">
+      <div class="mission-text">"सत्याची पत्रकारिता हीच खरी जनसेवा आहे. झुंजार न्यूजच्या माध्यमातून मी महाराष्ट्रातील शेवटच्या घटकापर्यंत निर्भय, निःपक्षपाती आणि सत्यनिष्ठ बातमी पोहोचवण्यासाठी कटिबद्ध आहे. पत्रकारिता ही लोकशाहीचा चौथा स्तंभ आहे आणि तो मजबूत ठेवणे हीच माझी खरी जबाबदारी आहे."</div>
+      <div class="mission-author">— राजेश रामचंद्र गायकवाड | झुंजार न्यूज</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">झुंजार न्यूज</div>
+      <div class="footer-tagline">सत्य • निर्भयता • जनसेवा</div>
+    </div>
+    <div class="footer-links">
+      <a href="https://zunjharnews.com/" target="_blank" class="fl fl-web">
+        <svg style="width:13px;height:13px;fill:currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/></svg>
+        zunjharnews.com
+      </a>
+      <a href="https://www.youtube.com/@ZunjharNews" target="_blank" class="fl fl-yt">
+        <svg style="width:13px;height:13px;fill:currentColor" viewBox="0 0 24 24"><path d="M10 15l5.19-3L10 9v6m11.56-7.83c.13.47.22 1.1.28 1.9.07.8.1 1.49.1 2.09L22 12c0 2.19-.16 3.8-.44 4.83-.25.9-.83 1.48-1.73 1.73-.47.13-1.33.22-2.65.28-1.3.07-2.49.1-3.59.1L12 19c-4.19 0-6.8-.16-7.83-.44-.9-.25-1.48-.83-1.73-1.73-.13-.47-.22-1.1-.28-1.9-.07-.8-.1-1.49-.1-2.09L2 12c0-2.19.16-3.8.44-4.83.25-.9.83-1.48 1.73-1.73.47-.13 1.33-.22 2.65-.28 1.3-.07 2.49-.1 3.59-.1L12 5c4.19 0 6.8.16 7.83.44.9.25 1.48.83 1.73 1.73z"/></svg>
+        YouTube
+      </a>
+    </div>
+  </div>
+  <div class="footer-copy">© २०२४ राजेश रामचंद्र गायकवाड • झुंजार न्यूज • सर्व हक्क राखीव</div>
+</footer>
+
+<script>
+// ══ ANIMATED BACKGROUND CANVAS ══
+const canvas = document.getElementById('bgCanvas');
+const ctx = canvas.getContext('2d');
+let W, H, particles = [], lines = [];
+const NAVY = '#072F75', SKY = '#2a74d0', LIGHT = '#5b9ef4';
+
+function resize(){
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+resize(); window.addEventListener('resize', resize);
+
+class Particle {
+  constructor(){this.reset();}
+  reset(){
+    this.x = Math.random()*W; this.y = Math.random()*H;
+    this.r = Math.random()*2+.5; this.speed = Math.random()*.4+.1;
+    this.angle = Math.random()*Math.PI*2; this.life = 0;
+    this.maxLife = Math.random()*200+100;
+    this.color = [NAVY,SKY,LIGHT][Math.floor(Math.random()*3)];
+    this.pulse = Math.random()*Math.PI*2;
+  }
+  update(){
+    this.x += Math.cos(this.angle)*this.speed;
+    this.y += Math.sin(this.angle)*this.speed;
+    this.angle += (Math.random()-.5)*.04;
+    this.life++; this.pulse += .04;
+    if(this.life>this.maxLife||this.x<-10||this.x>W+10||this.y<-10||this.y>H+10) this.reset();
+  }
+  draw(){
+    const opacity = Math.sin(this.pulse)*.3+.4;
+    const pulsedR = this.r + Math.sin(this.pulse)*.5;
+    ctx.beginPath(); ctx.arc(this.x,this.y,pulsedR,0,Math.PI*2);
+    ctx.fillStyle = this.color.replace(')',`,${opacity})`).replace('rgb','rgba').replace('#','rgba(').replace(/([0-9a-fA-F]{2})/g, h => parseInt(h,16)+',').slice(0,-1)+`,${opacity})`;
+    ctx.fill();
+  }
+}
+
+// Use simpler approach for color
+function hexToRgba(hex, a){
+  const r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16);
+  return `rgba(${r},${g},${b},${a})`;
+}
+
+for(let i=0;i<90;i++) particles.push(new Particle());
+
+// Floating orbs
+const orbs = [
+  {x:.15,y:.2,r:180,color:'#072F75',speed:.0003,phase:0},
+  {x:.8,y:.1,r:220,color:'#0a3d94',speed:.0004,phase:1},
+  {x:.5,y:.6,r:160,color:'#2a74d0',speed:.0005,phase:2},
+  {x:.1,y:.75,r:140,color:'#072F75',speed:.00035,phase:.5},
+  {x:.9,y:.8,r:200,color:'#051e4d',speed:.00025,phase:1.5},
+];
+
+function animate(){
+  ctx.clearRect(0,0,W,H);
+  
+  // Gradient base
+  const grad = ctx.createLinearGradient(0,0,W,H);
+  grad.addColorStop(0,'rgba(4,26,69,0.18)');
+  grad.addColorStop(.5,'rgba(7,47,117,0.10)');
+  grad.addColorStop(1,'rgba(2,12,38,0.15)');
+  ctx.fillStyle = grad; ctx.fillRect(0,0,W,H);
+
+  // Animated orbs
+  const t = Date.now()*.001;
+  orbs.forEach(o=>{
+    const cx = W*(o.x + Math.sin(t*o.speed*1000+o.phase)*.06);
+    const cy = H*(o.y + Math.cos(t*o.speed*1000+o.phase)*.05);
+    const g = ctx.createRadialGradient(cx,cy,0,cx,cy,o.r);
+    g.addColorStop(0, hexToRgba(o.color,.12));
+    g.addColorStop(1, hexToRgba(o.color,0));
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx,cy,o.r,0,Math.PI*2); ctx.fill();
+  });
+
+  // Connect nearby particles
+  for(let i=0;i<particles.length;i++){
+    for(let j=i+1;j<particles.length;j++){
+      const dx=particles[i].x-particles[j].x, dy=particles[i].y-particles[j].y;
+      const dist=Math.sqrt(dx*dx+dy*dy);
+      if(dist<120){
+        ctx.beginPath();
+        ctx.strokeStyle = hexToRgba('#2a74d0',(.12*(1-dist/120)));
+        ctx.lineWidth=.6;
+        ctx.moveTo(particles[i].x,particles[i].y);
+        ctx.lineTo(particles[j].x,particles[j].y);
+        ctx.stroke();
+      }
+    }
+  }
+
+  particles.forEach(p=>{p.update();
+    ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle=hexToRgba('#5b9ef4',.35);
+    ctx.fill();
+  });
+
+  requestAnimationFrame(animate);
+}
+animate();
+
+// ══ SCROLL REVEAL ══
+const reveals = document.querySelectorAll('.reveal');
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('visible');}
+  });
+},{threshold:.1});
+reveals.forEach(r=>obs.observe(r));
+
+// ══ SKILL BARS ══
+document.querySelectorAll('.sk-card').forEach(card=>{
+  const skObs = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        const fill = e.target.querySelector('.sk-fill');
+        const pct = e.target.dataset.skill;
+        if(fill&&pct) setTimeout(()=>fill.style.width=pct+'%',300);
+        skObs.unobserve(e.target);
+      }
+    });
+  },{threshold:.2});
+  skObs.observe(card);
+});
+
+// ══ MOBILE NAV ══
+let mobileOpen = false;
+function toggleMobile(){
+  const links = document.querySelector('.nav-links');
+  const btns = document.querySelector('.nav-btns');
+  mobileOpen = !mobileOpen;
+  if(mobileOpen){
+    links.style.cssText='display:flex;flex-direction:column;position:absolute;top:66px;left:0;right:0;background:rgba(4,26,69,.97);padding:20px 5%;gap:16px;z-index:999;';
+    btns.style.cssText='display:flex;flex-direction:column;position:absolute;top:200px;left:0;right:0;background:rgba(4,26,69,.97);padding:0 5% 20px;gap:10px;z-index:999;';
+  } else {
+    links.style.cssText=''; btns.style.cssText='';
+  }
+}
+
+// ══ NAV SCROLL ══
+window.addEventListener('scroll',()=>{
+  const nav=document.getElementById('mainNav');
+  nav.style.background = window.scrollY>60?'rgba(4,26,69,.98)':'rgba(4,26,69,.92)';
+});
+
+// ══ SMOOTH SCROLL ══
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const href=a.getAttribute('href');
+    if(href.length>1){
+      e.preventDefault();
+      const t=document.querySelector(href);
+      if(t) t.scrollIntoView({behavior:'smooth',block:'start'});
+      if(mobileOpen) toggleMobile();
+    }
+  });
+});
+
+// Flame pulse animation (CSS injection)
+const style = document.createElement('style');
+style.textContent=`@keyframes flamePulse{0%,100%{transform:scaleY(1) rotate(-2deg)}50%{transform:scaleY(1.08) rotate(2deg)}}`;
+document.head.appendChild(style);
+</script>
+</body>
+</html>
